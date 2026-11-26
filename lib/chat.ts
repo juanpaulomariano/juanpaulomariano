@@ -1,8 +1,8 @@
 /* ────────────────────────────────────────────────────────────────────────────
-   Chat AI section content (section 04).
+   Chat AI section content (section 05).
 
    The bot: GoHighLevel Conversation AI, answering for Bright Hollow Family
-   Dental — the SAME demonstration practice as the voice agent in section 03,
+   Dental — the SAME demonstration practice as the voice agent in section 04,
    deliberately, so the page reads as one machine on two surfaces rather than
    two unrelated features.
 
@@ -22,7 +22,7 @@ export const CHAT = {
   titleBottom: "Now type to it.",
   /* Short on purpose. This section's text column is the narrow one — the
      panel takes the wide track — so every extra line costs more here than it
-     would in section 03. The earlier lead spent two of its three sentences
+     would in section 04. The earlier lead spent two of its three sentences
      explaining sub-account architecture to a reader whose only job is to
      start typing.
 
@@ -49,7 +49,7 @@ export const CHAT = {
 
   /* ── The close ──
      The section used to end in silence: a visitor could talk to the live
-     agent, be convinced, and then be offered nothing — while section 03,
+     agent, be convinced, and then be offered nothing — while section 04,
      which only replays a recording, closes with a bridge to the contact
      form. This arrives after the visitor actually engages, so it reads as a
      response to what they just did rather than a banner that was always
@@ -83,15 +83,15 @@ export const CHAT = {
 } as const;
 
 /* ── What the chat agent runs on ────────────────────────────────────────────
-   The same grammar as section 03's CAPABILITIES: a plain claim over the
+   The same grammar as section 04's CAPABILITIES: a plain claim over the
    literal machine names underneath. There it reads check_availability ·
    book_appointment; here it reads the GoHighLevel objects and the knowledge
    base that actually back this widget.
 
-   This exists because section 04's text column ran 225px shorter than its
+   This exists because section 05's text column ran 225px shorter than its
    panel, which made the live section — the one thing on the page a visitor
    can operate — read as thinner than the recorded one beside it. The honest
-   fix was not padding; it was that section 03 had five receipts and section
+   fix was not padding; it was that section 04 had five receipts and section
    04 had none, while both are the same receptionist.
 
    EVERY LINE IS CHECKABLE against assets/bright-hollow-bot-prompts.md and
@@ -134,7 +134,7 @@ export const CHAT_STACK: { label: string; detail: string }[] = [
 
    ENTRY: the widget loads when the panel scrolls into view, not on page
    load. It costs ~30 requests to GoHighLevel's CDNs plus their own Google
-   Analytics events, so a visitor who never reaches section 04 should never
+   Analytics events, so a visitor who never reaches section 05 should never
    pay for it. There is no press gate: the widget asks for a name and email
    before the agent engages, and a second door to the same room was friction
    without a matching gain.

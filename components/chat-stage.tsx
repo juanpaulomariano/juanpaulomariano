@@ -8,7 +8,7 @@ import { EASE, TOKENS, TYPE, TYPE_STYLE } from "@/lib/tokens";
 /* ────────────────────────────────────────────────────────────────────────────
    The chat panel: a live agent, framed.
 
-   Same geometry as the call stage in section 03 — bordered panel on the
+   Same geometry as the call stage in section 04 — bordered panel on the
    night ground, header with a status on the right, fixed-height body. That
    is deliberate: it is the same receptionist, so the two sections should
    read as one machine on two surfaces. What it does not borrow is the call
@@ -16,7 +16,7 @@ import { EASE, TOKENS, TYPE, TYPE_STYLE } from "@/lib/tokens";
 
    THE WIDGET LOADS ON SCROLL, NOT ON PAGE LOAD. It costs ~30 requests to
    GoHighLevel's CDNs plus their own analytics, so a visitor who never
-   reaches section 04 should never pay for it. The IntersectionObserver
+   reaches section 05 should never pay for it. The IntersectionObserver
    below is the compromise: no press required (the widget asks for a name
    and email itself, which is the real friction layer), but nothing fires
    until the panel is actually on screen.

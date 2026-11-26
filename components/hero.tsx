@@ -403,7 +403,10 @@ export default function Hero() {
           {/* Every link resolves to a real section id. "About" used to link to
               an id that never existed, while the two showcase sections had no
               nav entry at all — the inverse of what a visitor needs. */}
-          <nav className="hidden items-center gap-7 sm:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-7 whitespace-nowrap lg:flex" aria-label="Primary">
+            <a href="#featured" className="nav-link text-[13.5px] text-[#444444] transition-colors duration-200 hover:text-[#0A0A0A]">
+              Featured
+            </a>
             <a href="#work" className="nav-link text-[13.5px] text-[#444444] transition-colors duration-200 hover:text-[#0A0A0A]">
               Work
             </a>
@@ -415,6 +418,9 @@ export default function Hero() {
             </a>
             <a href="#chat" className="nav-link text-[13.5px] text-[#444444] transition-colors duration-200 hover:text-[#0A0A0A]">
               Chat AI
+            </a>
+            <a href="#design" className="nav-link text-[13.5px] text-[#444444] transition-colors duration-200 hover:text-[#0A0A0A]">
+              Web Design
             </a>
             <a href="#whitelabel" className="nav-link text-[13.5px] text-[#444444] transition-colors duration-200 hover:text-[#0A0A0A]">
               White-label

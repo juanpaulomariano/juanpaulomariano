@@ -365,7 +365,7 @@ button:focus-visible {
 /* The caret blinks twice, then rests. Two, not three: three is the ring's
    count in the call stage and belongs to it, and a caret's natural cadence is
    a blink rather than a pulse. This is the section's one motion, deliberately
-   quieter than section 03's — a live thing you can type into does not need
+   quieter than section 04's — a live thing you can type into does not need
    movement to be the loudest object on the page. */
 @keyframes chat-prime {
   0%, 100% { opacity: 1; }
@@ -559,5 +559,65 @@ main > section {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* ── Web Design: full-page captures that scroll on hover ─────────────────────
+   A `.site-frame` is a fixed-ratio button holding one tall full-page capture,
+   cropped from the top like a gallery thumbnail. On hover (and keyboard
+   focus) the image travels up by exactly (image height − frame height), so
+   the visitor reads the whole page without leaving this one; on leave it
+   returns quickly. The travel distance uses container-query units, so no
+   script measures anything: 100cqh is the frame's height, 100% the image's.
+
+   `min(0px, …)` guards a page shorter than its frame, which would otherwise
+   slide DOWN. `--scroll-ms` is set per capture from lib/sites.ts, because a
+   12,000px mobile page needs longer than a 4,500px desktop one or the scroll
+   turns into a blur. Reduced motion disables the travel entirely; the
+   lightbox is still one click away. */
+
+.site-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  container-type: size;
+}
+
+.site-frame > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  transform: translateY(0);
+  transition: transform 700ms var(--return-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  will-change: transform;
+}
+
+.site-frame:hover > img,
+.site-frame:focus-visible > img {
+  transform: translateY(min(0px, calc(100cqh - 100%)));
+  transition-duration: var(--scroll-ms, 12000ms);
+  transition-timing-function: linear;
+}
+
+/* No container-query units: hold the top crop still rather than guess. */
+@supports not (height: 100cqh) {
+  .site-frame:hover > img,
+  .site-frame:focus-visible > img {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-frame > img {
+    transition: none;
+  }
+  .site-frame:hover > img,
+  .site-frame:focus-visible > img {
+    transform: none;
   }
 }

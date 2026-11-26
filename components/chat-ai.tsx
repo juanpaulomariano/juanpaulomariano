@@ -7,9 +7,9 @@ import { CHAT, CHAT_EMBED, CHAT_STACK } from "@/lib/chat";
 import { EASE, TOKENS, TYPE, TYPE_STYLE } from "@/lib/tokens";
 
 /* ────────────────────────────────────────────────────────────────────────────
-   Chat AI (section 04): the same receptionist, on the website.
+   Chat AI (section 05): the same receptionist, on the website.
 
-   Section 03 plays a recording. This one is live — a visitor types and a
+   Section 04 plays a recording. This one is live — a visitor types and a
    GoHighLevel Conversation AI agent answers, books into a real calendar, and
    says so. That difference is the section's whole argument, so the panel
    deliberately shares the call stage's geometry (night ground, header with a
@@ -42,7 +42,7 @@ export default function ChatAi() {
   const handlePhase = useCallback((p: ChatPhase) => setPhase(p), []);
   const handleEngage = useCallback(() => setEngaged(true), []);
 
-  /* Rack focus, the same gesture as section 03: while the visitor is talking
+  /* Rack focus, the same gesture as section 04: while the visitor is talking
      to the agent, everything that is not the conversation recedes. Opacity
      only, and reduced motion opts out. */
   const recede = {
@@ -78,7 +78,7 @@ export default function ChatAi() {
                 } as React.CSSProperties
               }
             >
-              04
+              05
             </span>
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function ChatAi() {
 
             The panel column is sized to the widget, not to a fraction. The
             GoHighLevel widget is configured at 760px and does not shrink the
-            way section 03's stage does, so an fr ratio let its white chat
+            way section 04's stage does, so an fr ratio let its white chat
             body bleed past the dark frame and past the 1320px content edge.
             `minmax(0, 760px)` gives it its natural width and lets it fall
             back gracefully on narrower screens; the text column absorbs
@@ -172,7 +172,7 @@ export default function ChatAi() {
             )}
 
             {/* ── What it runs on ──
-                Section 03's capability ledger, in the same grammar: plain
+                Section 04's capability ledger, in the same grammar: plain
                 claim over the literal machine names. It is not interactive
                 here — 03's rows open a workflow canvas, and these have
                 nothing to open, so making them look pressable would be a

@@ -45,7 +45,7 @@ export default function ConversationAi() {
      viewport, so everything drafts in together on its stagger. */
   const reveal = useReveal<HTMLDivElement>();
 
-  /* This section stages the voice channel. A text surface is section 04's
+  /* This section stages the voice channel. A text surface is section 05's
      live GHL widget, which gets its own treatment rather than a switch
      bolted onto a phone. */
   const voice: VoiceChannel | undefined = CHANNELS[0];
@@ -111,7 +111,7 @@ export default function ConversationAi() {
                 } as React.CSSProperties
               }
             >
-              03
+              04
             </span>
           </div>
         </div>

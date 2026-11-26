@@ -1,9 +1,9 @@
 /* ────────────────────────────────────────────────────────────────────────────
-   Conversation AI section content (section 03): the recorded Vapi voice call.
+   Conversation AI section content (section 04): the recorded Vapi voice call.
 
    The section stages ONE call — a new patient phoning Bright Hollow Family
    Dental, a demonstration practice — and lets the visitor answer it. The
-   website chat surface lives in section 04 as a live GoHighLevel widget;
+   website chat surface lives in section 05 as a live GoHighLevel widget;
    these are deliberately different objects (a recording you replay versus a
    bot you type to) and they do not share a component.
 
@@ -346,7 +346,7 @@ const VOICE: VoiceChannel = {
     retired: that account is no longer accessible, so the thread cannot be
     exported, and the work stays documented in Selected Work rather than
     promising a demo that will never arrive. The website chat surface is
-    section 04's live GoHighLevel bot, which is a different object from a
+    section 05's live GoHighLevel bot, which is a different object from a
     replayed transcript. */
 export const CHANNELS: Channel[] = [VOICE];
 
@@ -444,6 +444,6 @@ export const SECTION = {
      ever wanted back, they belong on the stage next to the clock.
 
      The demonstration-practice fact is still disclosed elsewhere on the
-     page: the widget header in section 04 names it, and the stage's own
+     page: the widget header in section 05 names it, and the stage's own
      rail line says the recording is a real call to the agent. */
 } as const;

@@ -95,7 +95,7 @@ export default function SelectedWorks() {
             eyebrow and the pipeline label, so several things whispered at the
             same pitch and nothing led. The headline says what the section is.
 
-            The numeral stays because the page numbers its sections 01-06 and a
+            The numeral stays because the page numbers its sections 01-08 and a
             single figure against a rule cannot compete with a headline.
 
             The hairline is its own element so the draw reveal can scale it
@@ -120,7 +120,7 @@ export default function SelectedWorks() {
                 } as React.CSSProperties
               }
             >
-              02
+              03
             </span>
           </div>
         </div>

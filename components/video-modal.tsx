@@ -45,7 +45,7 @@ export default function VideoModal({
         {!playbackId ? (
           <Notice
             heading="Video not configured yet"
-            body="Add a Mux playback ID to lib/works.ts to enable playback."
+            body="The recording is being uploaded. Check back shortly."
           />
         ) : errored ? (
           <Notice
@@ -57,7 +57,7 @@ export default function VideoModal({
             streamType="on-demand"
             playbackId={playbackId}
             poster={poster || undefined}
-            metadata={{ video_title: "PSD Limo — walkthrough" }}
+            metadata={{ video_title: title }}
             autoPlay
             onError={() => setErrored(true)}
             style={{ height: "100%", width: "100%" }}

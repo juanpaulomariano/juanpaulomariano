@@ -4,7 +4,7 @@ import { TOKENS, TYPE, TYPE_STYLE } from "@/lib/tokens";
 /* ────────────────────────────────────────────────────────────────────────────
    Privacy.
 
-   The site collected nothing until section 04 embedded a live chat agent.
+   The site collected nothing until section 05 embedded a live chat agent.
    That widget is a third party that receives whatever a visitor types, so
    this page exists to say where the words go, in the same plain register the
    rest of the page uses about its own limitations.
@@ -83,7 +83,7 @@ export default function Privacy() {
 
           <H>The chat agent</H>
           <P>
-            Section 04 embeds a live chat agent built on GoHighLevel. It does
+            Section 05 embeds a live chat agent built on GoHighLevel. It does
             not load with the page: it loads when that section scrolls into
             view, so if you never reach it, nothing is ever requested and no
             third party knows you were here.

@@ -40,7 +40,7 @@ export default function FinalCta() {
                 } as React.CSSProperties
               }
             >
-              06
+              08
             </span>
           </div>
         </div>
@@ -108,7 +108,7 @@ export default function FinalCta() {
           <span>Juan Paulo Mariano</span>
           <span className="flex items-center gap-4">
             <span>GoHighLevel automation architect · Full-stack developer</span>
-            {/* Section 04 sends visitor input to a third party, so where it
+            {/* Section 05 sends visitor input to a third party, so where it
                 goes has to be reachable from every page. */}
             <a
               href="/privacy"

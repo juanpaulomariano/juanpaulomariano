@@ -621,3 +621,53 @@ main > section {
     transform: none;
   }
 }
+
+/* ── Featured: marked words ──────────────────────────────────────────────────
+   A `.mark` is a phrase the featured section highlights: ink behind white
+   text. It is how that section says "read this" without using colour, which
+   the page reserves for one accent with one meaning.
+
+   The ink is a background image sized from 0% to 100% of the phrase, so it
+   sweeps in from the left when the section arrives, each mark a beat after
+   the one before it (`--i` carries the stagger, same as the reveal kit). The
+   text turns white part-way through the sweep.
+
+   This is a deliberate exception to "only transform and opacity animate":
+   a mark is inline text that may wrap across lines, and a transformed
+   pseudo-element cannot follow a line break. `box-decoration-break: clone`
+   gives each line fragment its own background, padding included. The spans
+   are a few words long, so the repaint is small.
+
+   On by default. The swept-out state is gated on `.reveal-armed`, which only
+   useReveal adds, so with no JavaScript the marks are simply there; and under
+   reduced motion they appear without the sweep. */
+
+.mark {
+  /* Marks are a few words long; keeping each on one line stops a number
+     from being split from its noun on a narrow screen. */
+  white-space: nowrap;
+  padding: 0.08em 0.34em;
+  margin: 0 -0.02em;
+  color: #ffffff;
+  background-image: linear-gradient(#0a0a0a, #0a0a0a);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+  transition:
+    background-size 640ms var(--ease-draft)
+      calc(var(--i, 0) * var(--reveal-step) + 160ms),
+    color 180ms linear calc(var(--i, 0) * var(--reveal-step) + 330ms);
+}
+
+.reveal.reveal-armed:not(.is-revealed) .mark {
+  color: inherit;
+  background-size: 0% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transition: none;
+  }
+}

@@ -90,11 +90,12 @@ export const WEB_DESIGN = {
   lead: "Client sites built natively in the platform that runs the receptionist and the CRM. Hover a page to scroll it. Play the walkthrough for the full experience.",
 } as const;
 
-/* Ally Virtual PH used to be the first entry here. It moved to the featured
-   build in section 02 (lib/featured.ts), for two reasons: it should not
-   appear on the page twice, and it is hand-coded on Vercel, so it does not
-   belong under a heading that says "inside GoHighLevel". Its captures still
-   live in /public/sites/ally-virtual-ph/. */
+/* The allyvirtual.io website used to be the first entry here. It was taken
+   out because it is hand-coded on Vercel, so it does not belong under a
+   heading that says "inside GoHighLevel". Section 02 features Ally Virtual
+   PH as a SYSTEM (its workflows and pipelines), not as a website, so the
+   website is currently shown nowhere on the page. Its captures are still in
+   /public/sites/ally-virtual-ph/ if a place for it is wanted later. */
 export const SITES: Site[] = [
   {
     key: "ka-ferdie",

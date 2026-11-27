@@ -70,6 +70,11 @@ export const TOKENS = {
 export const TYPE = {
   /** The page's single largest element. Hero only, never reused. */
   hero: "clamp(2.45rem, 4.5vw, 3.8rem)",
+  /** The featured build's heading (section 02) and nothing else. One step
+      above `section` and just under `hero`: the page's highlight is carried
+      by scale, not by colour, so this is the only section heading allowed to
+      be bigger than its neighbours. */
+  flagship: "clamp(2.4rem, 4.2vw, 3.7rem)",
   /** Top-level section headings. All three sections share this exactly. */
   section: "clamp(2.1rem, 4.2vw, 3.4rem)",
   /** A project or subsection heading, subordinate to a section title. */
@@ -94,6 +99,7 @@ export const TYPE = {
     the sizes so a role is a complete style, not just a number. */
 export const TYPE_STYLE = {
   hero: { fontWeight: 800, lineHeight: 1.06, letterSpacing: "-0.025em" },
+  flagship: { fontWeight: 700, lineHeight: 1.02, letterSpacing: "-0.035em" },
   section: { fontWeight: 700, lineHeight: 1.05, letterSpacing: "-0.025em" },
   subsection: { fontWeight: 700, lineHeight: 1.08, letterSpacing: "-0.025em" },
   lead: { fontWeight: 400, lineHeight: 1.5, letterSpacing: "-0.005em" },

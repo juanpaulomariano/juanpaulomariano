@@ -10,12 +10,11 @@ import Whitelabel from "@/components/whitelabel";
 /* Page rhythm is deliberate: airy white hero, one dark work section as the
    single visual reset, then white for the rest.
 
-   Featured sits directly under the hero. It is the one item on the page that
-   is a named business in production at an address the visitor can open, so
-   it is the shortest route from the hero's claim to proof; everything after
-   it is demonstration. It stays white, so the dark Selected Work section is
-   still the page's only reset, one section later than before. See the note
-   in featured.tsx.
+   Featured sits directly under the hero. It is the work the owner is
+   proudest of: the complete Ally Virtual PH system, a named business with
+   75 real workflows a visitor can open one by one. It stays white, so the
+   dark Selected Work section is still the page's only reset. See the note in
+   featured.tsx.
 
    Conversation AI sits directly after Selected Work on purpose: Selected Work
    claims these systems hold real conversations, and this is where a reader who

@@ -6,10 +6,9 @@ import type { Capture } from "@/lib/sites";
    capture in the lightbox, which is the touch path and the reduced-motion
    path. `--scroll-ms` feeds the CSS transition in globals.css (`.site-frame`).
 
-   Shared by the featured build (section 02) and Web Design (section 06), so
-   a page capture behaves the same way wherever it appears on the site. It
-   holds no state and no hooks; the sections that use it are already client
-   components. */
+   Used by Web Design (section 06). Kept as its own file so any other section
+   that shows a site capture gets the same behaviour. It holds no state and
+   no hooks; the sections that use it are already client components. */
 export default function SiteFrame({
   capture,
   aspect,

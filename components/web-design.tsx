@@ -55,8 +55,7 @@ import type { Shot } from "@/lib/works";
    browser-chrome device on this page and repeating it here would blur what
    that section demonstrates.
 
-   The frame itself is components/site-frame.tsx, shared with the featured
-   build in section 02 so a capture behaves the same in both places.
+   The frame itself is components/site-frame.tsx.
 
    The hover-scroll is pure CSS (see `.site-frame` in globals.css): the image
    translates by (frame height − image height) using container-query units,

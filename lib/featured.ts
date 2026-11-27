@@ -1,112 +1,116 @@
 /* ────────────────────────────────────────────────────────────────────────────
-   Featured build (section 02): the one piece of work the page leads with.
+   Featured build (section 02): the work the owner is proudest of.
 
-   ONE object, not an array. The section exists to say "this is the build I am
-   proudest of", and a carousel of proudest builds says nothing. To feature a
-   different build later, replace the object; the layout does not change.
+   That work is the complete Ally Virtual PH SYSTEM, built on GoHighLevel and
+   n8n: its workflows, pipelines, payments, invoices and documents. It is not
+   the allyvirtual.io website; an earlier version of this section showed the
+   website and was wrong.
 
-   ── Why this build is named and linked when the Web Design sites are not ──
-   lib/sites.ts keeps client names out of the page and carries no live links,
-   because those are clients' brands and crediting them is their call. This
-   one is different on both counts, and the owner decided it (2026-11-27): the
-   section is the featured build BY NAME, and the live address is the proof.
-   Do not copy the name-and-link treatment back into lib/sites.ts.
+   ONE object, not an array. To feature a different build later, replace the
+   object; the layout does not change.
 
-   ── Every fact below is checkable against the site's own repository ──
-   Hand-coded with no framework and no build step; a Content-Security-Policy
-   that allows scripts from the site's own origin only; a booking form that
-   posts to an API route, which validates the submission, drops obvious bots
-   and forwards it to n8n, which writes the contact to GoHighLevel. If the
-   Ally Virtual site changes how any of that works, change the line here. The
-   page's rule is that it never claims more than the build does.
+   ── Wording ──
+   Plain sentences, the way a person explains their own work. The paragraphs
+   below started from the owner's own sentence and were only tidied. Do not
+   make them cleverer. See CLAUDE.md, "Every word is written to convert".
 
-   Captures are the same kind as lib/sites.ts (full-page WebP under
-   /public/sites/{key}/, sources in assets/site-sources/{key}/), so the types
-   are shared. `capturedOn` is shown under the frames: the captures are a
-   recording of a site that keeps changing, and the page says so. Retake them
-   when the live site changes visibly, and update the month with them.
+   ── Numbers ──
+   Every count here was read from the live account and from n8n on
+   2026-11-27: 75 published workflows, 9 pipelines with 42 stages, 49 tags,
+   61 custom fields, and 12 n8n workflows tagged for this system. They change
+   when the system changes. Re-read them before editing, and keep the 75 in
+   step with lib/ally-workflows.ts, which holds one entry per workflow.
 
-   The current pair was taken from the live site on 2026-11-27 (desktop at
-   1440 CSS px, mobile at 390), replacing the pre-launch captures from
-   October. The video is still the October walkthrough.
+   ── Marked words ──
+   A paragraph is a list of segments. A plain string is plain text;
+   `{ mark: "…" }` is a phrase the section highlights (ink behind white
+   text, swept in when the section arrives). Mark the few facts a skimming
+   visitor must not miss. Three is already a lot.
+
+   ── The SOP ──
+   The team's operating guide and the written documentation exist and the
+   copy says so. They are private and are never uploaded here.
 ──────────────────────────────────────────────────────────────────────────── */
 
-import type { Capture, Walkthrough } from "@/lib/sites";
+export type Segment = string | { mark: string };
 
-export type FeaturedFact = {
-  /** Two or three words: the thing that is true about the build. */
+export type FeaturedCount = {
+  n: number;
   label: string;
-  /** One line that makes the label specific. */
-  detail: string;
 };
 
 export type Featured = {
-  /** Folder name under /public/sites and assets/site-sources. */
-  key: string;
-  /** The build's real name. Rendered as the second line of the heading. */
-  name: string;
-  /** The live address as a visitor would type it, with no protocol. */
-  domain: string;
-  /** The live address as a link. */
-  href: string;
-  /** First heading line, set in muted. */
+  /** The line that says why this section exists. Shown as a marked label. */
+  label: string;
+  /** First heading line, muted: the name. */
   titleTop: string;
-  /** The one line that says what the build is. */
-  lead: string;
-  /** Why this one. Two or three sentences, no feature list. */
-  body: string;
-  /** Exactly four, shown as a two-by-two ledger under the body. */
-  facts: FeaturedFact[];
-  /** Month and year the captures were taken, as shown to the visitor. */
-  capturedOn: string;
-  desktop: Capture;
-  mobile: Capture;
-  video: Walkthrough;
+  /** Second heading line, ink: what it is. */
+  titleBottom: string;
+  paragraphs: Segment[][];
+  /** Shown as a two-column ledger, so keep the count even. */
+  counts: FeaturedCount[];
+  frame: {
+    /** Left of the strip above the image. */
+    label: string;
+    /** Right of the strip: what it is built on. */
+    stack: string;
+  };
+  image: {
+    src: string;
+    width: number;
+    height: number;
+    alt: string;
+    caption: string;
+    /** `label` of the workflow in lib/ally-workflows.ts that the image shows,
+        so clicking the image opens the gallery on that workflow. */
+    workflow: string;
+  };
+  /** Opens the gallery of every workflow. */
+  galleryLabel: string;
+  /** The way to get in touch. */
+  contactLabel: string;
+  contactHref: string;
 };
 
 export const FEATURED: Featured = {
-  key: "ally-virtual-ph",
-  name: "Ally Virtual PH.",
-  domain: "allyvirtual.io",
-  href: "https://allyvirtual.io",
-  titleTop: "The build I’m proudest of.",
-  lead: "A hand-coded website for a Philippine automation agency, and the lead system behind its booking form.",
-  body: "This is the build where I did both halves: the site a customer lands on, and what catches them after they press Book. The page has to explain a CRM to shop owners without showing them a dashboard, so it follows one customer from her first “hm po?” on Messenger to a booked and reminded visit.",
-  facts: [
-    {
-      label: "Hand-coded",
-      detail: "HTML, CSS and JavaScript. No framework, no build step.",
-    },
-    {
-      label: "Locked down",
-      detail: "A security policy that runs the site’s own script and nothing else.",
-    },
-    {
-      label: "Booking form",
-      detail: "One question at a time, checked on the server before it is saved.",
-    },
-    {
-      label: "Behind the form",
-      detail: "n8n writes every lead into GoHighLevel.",
-    },
+  label: "The work I’m proudest of",
+  titleTop: "Ally Virtual PH.",
+  titleBottom: "An all-in-one GoHighLevel + n8n system.",
+  paragraphs: [
+    [
+      "Ally Virtual PH is an all-in-one system built on GoHighLevel and n8n. It has ",
+      { mark: "75 workflows" },
+      " running at the same time, handling the daily operations of the business: new leads, sales, onboarding, projects, payments, invoices, documents and support.",
+    ],
+    [
+      "Its ",
+      { mark: "9 pipelines and 42 stages" },
+      " follow how the team works every day. ",
+      { mark: "I built all of it" },
+      ", and I wrote the SOP and the documentation the team uses.",
+    ],
   ],
-  capturedOn: "November 2026",
-  desktop: {
-    src: "/sites/ally-virtual-ph/desktop.webp",
-    width: 1440,
-    height: 7649,
-    scrollSeconds: 24,
+  counts: [
+    { n: 75, label: "workflows" },
+    { n: 12, label: "n8n workflows" },
+    { n: 9, label: "pipelines" },
+    { n: 42, label: "pipeline stages" },
+    { n: 49, label: "tags" },
+    { n: 61, label: "custom fields" },
+  ],
+  frame: {
+    label: "Live system",
+    stack: "GoHighLevel + n8n",
   },
-  mobile: {
-    src: "/sites/ally-virtual-ph/mobile.webp",
-    width: 640,
-    height: 15078,
-    scrollSeconds: 26,
+  image: {
+    src: "/ally-system/hero-10-10.webp",
+    width: 990,
+    height: 521,
+    alt: "The workflow 10.10 Agreement Signed, open in the GoHighLevel workflow builder",
+    caption: "One of the 75 workflows, taken from the live account.",
+    workflow: "10.10 Agreement Signed - Advance",
   },
-  video: {
-    muxPlaybackId: "SKrH01yHTho02zS8rB7pgAccuO7NmssPmzzBY9QLywZnI",
-    posterTime: 2,
-    seconds: 26,
-    hasSound: true,
-  },
+  galleryLabel: "See all 75 workflows",
+  contactLabel: "Work with me",
+  contactHref: "#contact",
 };

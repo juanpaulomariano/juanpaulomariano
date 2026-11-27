@@ -7,18 +7,25 @@
 // Sources (never served):
 //   assets/ally-system/workflows-manifest.json     the 75 published workflows
 //   assets/ally-system/workflows.json              one written description each
-//   assets/ally-system/ghl-workflows/raw/{slug}.jpg     whole-canvas captures, 1512x795
-//   assets/ally-system/ghl-workflows/readable/10-10-at-100.jpg   the section's main image
+//   assets/ally-system/ghl-workflows/native/{slug}.png
+//       the whole builder page for each workflow, fitted to the screen,
+//       2560x1314 at the screen's native resolution
+//   assets/ally-system/ghl-workflows/readable/10-10-at-100-native.png
+//       workflow 10.10 at 100% zoom, for the section's main image
+//
+// The native captures are taken with scripts/capture-chrome-window.ps1. They
+// replaced a first set made with the browser extension's own screenshot,
+// which is downscaled to about 1500px and looked blurred in the lightbox.
+// They show the full builder page (title bar, tabs, canvas), the same framing
+// as the IronPulse and Glow Theory galleries.
 //
 // Outputs (served):
 //   public/ally-system/hero-10-10.webp
-//   public/ally-system/workflows/{slug}.webp       canvas only, for the lightbox
+//   public/ally-system/workflows/{slug}.webp       full capture, for the lightbox
 //   public/ally-system/workflows/{slug}-t.webp     small copy for the thumbnail rail
 //   lib/ally-workflows.ts                          Shot[] for the gallery
 //
-// Every capture is cropped to the canvas, which drops the builder's top bars
-// (and with them the account avatar), the tool rail, the zoom controls and the
-// minimap. Nothing is recoloured.
+// Nothing is recoloured.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -30,8 +37,11 @@ mkdirSync(join(out, "workflows"), { recursive: true });
 
 const ff = (args) => execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...args]);
 
-// The main image: the top of workflow 10.10 at 100% zoom, readable.
-ff(["-i", join(src, "ghl-workflows", "readable", "10-10-at-100.jpg"), "-vf", "crop=990:521:284:150", "-c:v", "libwebp", "-quality", "90", join(out, "hero-10-10.webp")]);
+// The main image: the top of workflow 10.10 at 100% zoom, cropped to the
+// workflow itself so the nodes are readable at the size the section shows it.
+const hero = join(src, "ghl-workflows", "readable", "10-10-at-100-native.png");
+if (!existsSync(hero)) throw new Error("missing the 100% capture of 10.10");
+ff(["-i", hero, "-vf", "crop=1676:882:481:254", "-c:v", "libwebp", "-quality", "90", join(out, "hero-10-10.webp")]);
 
 const manifest = JSON.parse(readFileSync(join(src, "workflows-manifest.json"), "utf8"));
 const described = JSON.parse(readFileSync(join(src, "workflows.json"), "utf8"));
@@ -46,13 +56,14 @@ const FROM_CANVAS = {
     "Sends one promotional email, released in batches. It has no trigger, so contacts are added to it in bulk.",
 };
 
-const CANVAS = "crop=1212:670:130:108";
 const shots = [];
 for (const w of manifest) {
-  const raw = join(src, w.file);
-  if (!existsSync(raw)) throw new Error(`missing capture: ${w.file}`);
-  ff(["-i", raw, "-vf", CANVAS, "-c:v", "libwebp", "-quality", "82", join(out, "workflows", `${w.slug}.webp`)]);
-  ff(["-i", raw, "-vf", `${CANVAS},scale=240:-1:flags=lanczos`, "-c:v", "libwebp", "-quality", "60", join(out, "workflows", `${w.slug}-t.webp`)]);
+  const raw = join(src, "ghl-workflows", "native", `${w.slug}.png`);
+  if (!existsSync(raw)) throw new Error(`missing native capture: ${w.slug}`);
+  // Full resolution for the lightbox. Quality 90 keeps small node labels
+  // crisp at "Zoom to 100%" for roughly a fifth of the lossless size.
+  ff(["-i", raw, "-c:v", "libwebp", "-quality", "90", "-compression_level", "6", join(out, "workflows", `${w.slug}.webp`)]);
+  ff(["-i", raw, "-vf", "scale=320:-1:flags=lanczos", "-c:v", "libwebp", "-quality", "70", join(out, "workflows", `${w.slug}-t.webp`)]);
   const caption = (bySlug[w.slug] && bySlug[w.slug].summary) || FROM_CANVAS[w.slug];
   if (!caption) throw new Error(`no description for ${w.slug}`);
   shots.push({ src: `/ally-system/workflows/${w.slug}.webp`, previewSrc: `/ally-system/workflows/${w.slug}-t.webp`, label: w.name, caption });

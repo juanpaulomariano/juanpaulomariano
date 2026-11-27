@@ -104,8 +104,8 @@ export const FEATURED: Featured = {
   },
   image: {
     src: "/ally-system/hero-10-10.webp",
-    width: 990,
-    height: 521,
+    width: 1676,
+    height: 882,
     alt: "The workflow 10.10 Agreement Signed, open in the GoHighLevel workflow builder",
     caption: "One of the 75 workflows, taken from the live account.",
     workflow: "10.10 Agreement Signed - Advance",

@@ -102,9 +102,9 @@ export default function Privacy() {
             a real calendar record.
           </P>
           <P>
-            Bright Hollow Family Dental is not a real dental practice. It is a
+            Tallow Creek Heating &amp; Air is not a real company. It is a
             demonstration I built to show what these systems do. No real
-            appointment exists, nobody is waiting to treat you, and no one will
+            appointment exists, no technician will come out, and no one will
             contact you about it.
           </P>
 

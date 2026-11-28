@@ -7,7 +7,8 @@ import { CHAT, CHAT_EMBED, CHAT_STACK } from "@/lib/chat";
 import { EASE, TOKENS, TYPE, TYPE_STYLE } from "@/lib/tokens";
 
 /* ────────────────────────────────────────────────────────────────────────────
-   Chat AI (section 05): the same receptionist, on the website.
+   Chat AI (section 05): a live chat agent, on the website. It answers for
+   Tallow Creek Heating & Air, a demonstration business (see lib/chat.ts).
 
    Section 04 plays a recording. This one is live — a visitor types and a
    GoHighLevel Conversation AI agent answers, books into a real calendar, and

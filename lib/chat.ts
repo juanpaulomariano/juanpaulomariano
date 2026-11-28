@@ -1,25 +1,27 @@
 /* ────────────────────────────────────────────────────────────────────────────
-   Chat AI section content (section 05).
+   Chat AI (section 05).
 
-   The bot: GoHighLevel Conversation AI, answering for Bright Hollow Family
-   Dental — the SAME demonstration practice as the voice agent in section 04,
-   deliberately, so the page reads as one machine on two surfaces rather than
-   two unrelated features.
+   The bot: GoHighLevel Conversation AI ("Nora"), answering for Tallow Creek
+   Heating & Air, a demonstration heating and air conditioning company. It
+   replaced June, the Bright Hollow Family Dental chat bot, on 2026-11-28.
+   Section 04 (the recorded call) is still Bright Hollow, so the two sections
+   are now two different businesses: one answered on the phone, one on the
+   website.
 
-   The bot is named June, the same name the receptionist gives in the
-   recorded call, and answers over GHL's Live Chat channel. Its prompt
-   fields and knowledge base are version-controlled in assets/, because
-   GoHighLevel exposes no API for bot configuration and the live values
-   otherwise exist only inside its UI with no history.
+   It lives in the "Juan Paulo Mariano" sub-account, which is set to Central
+   time so the bot offers Central arrival windows. Its prompt, knowledge base
+   and widget settings are version-controlled in assets/tallow-creek-*.md,
+   because GoHighLevel exposes no API for bot configuration and the live
+   values otherwise exist only inside its UI with no history.
 
    Copy rules inherited from the rest of the site: no invented metrics, no
-   "coming soon" theater, and the demonstration-practice disclosure travels
-   with the practice's name wherever it appears.
+   "coming soon" theater, and the demonstration-business disclosure travels
+   with the business name wherever it appears.
 ──────────────────────────────────────────────────────────────────────────── */
 
 export const CHAT = {
-  titleTop: "Same practice.",
-  titleBottom: "Now type to it.",
+  titleTop: "Tallow Creek Heating & Air.",
+  titleBottom: "Type to its AI agent.",
   /* Short on purpose. This section's text column is the narrow one — the
      panel takes the wide track — so every extra line costs more here than it
      would in section 04. The earlier lead spent two of its three sentences
@@ -34,7 +36,7 @@ export const CHAT = {
      here; if it needs saying, it belongs in the receipts, not above the
      thing itself. */
   lead:
-    "The receptionist that answers Bright Hollow's phone also answers its website. Try it.",
+    "Nora answers the website chat for a heating and AC company. She answers questions, handles emergencies and books visits into a real calendar. Try it.",
   /** Honest pending state, shown when CHAT_EMBED.enabled is false. */
   pendingNote:
     "The chat agent is being built in GoHighLevel. It goes live here once it is booking reliably.",
@@ -44,7 +46,7 @@ export const CHAT = {
      press: it asks for a name and email itself, which is the real friction
      layer, so a second gate in front of it was two doors to the same room. */
   lockedLabel: "Live chat",
-  lockedTitle: "Bright Hollow Family Dental",
+  lockedTitle: "Tallow Creek Heating & Air",
   loadingNote: "Loading the chat agent.",
 
   /* ── The close ──
@@ -54,7 +56,7 @@ export const CHAT = {
      form. This arrives after the visitor actually engages, so it reads as a
      response to what they just did rather than a banner that was always
      there. */
-  closeText: "That's the same agent that answers the phone.",
+  closeText: "Every reply came from one prompt and one knowledge base in GoHighLevel.",
   closeLinkLabel: "Have one built for your business",
 
   /* Above the panel once the chat is live. Carries the only two facts a
@@ -67,7 +69,7 @@ export const CHAT = {
      detail lives at /privacy, linked from the footer, which is where
      someone who wants it will look. */
   liveNote:
-    "A real agent, on a demonstration practice. What you type goes to GoHighLevel and OpenAI.",
+    "A real agent, on a demonstration business. What you type goes to GoHighLevel and OpenAI.",
 
   /* ── Failure states. Neither invents a reason; both leave the visitor
      somewhere useful. ── */
@@ -94,11 +96,13 @@ export const CHAT = {
    fix was not padding; it was that section 04 had five receipts and section
    04 had none, while both are the same receptionist.
 
-   EVERY LINE IS CHECKABLE against assets/bright-hollow-bot-prompts.md and
-   assets/bright-hollow-knowledge-base.md. Nothing here is aspirational: the
-   calendar id and sub-account are in the prompts file, and the knowledge
-   base is seven topic sections and ~1,060 words. If a value changes in
-   GoHighLevel, it changes in those files and then here.
+   EVERY LINE IS CHECKABLE against assets/tallow-creek-bot-prompts.md and
+   assets/tallow-creek-knowledge-base.md. Nothing here is aspirational: the
+   calendar runs two-hour slots in Central time, the knowledge base has 12
+   sections, the gas and CO rules are in both the prompt and the knowledge
+   base, and the agent is capped at 20 messages per conversation (12 cut a
+   full booking short). If a value changes in GoHighLevel, it changes in
+   those files and then here.
 
    DO NOT reintroduce "no confirmation email" here. It was on the last row
    and was cut, for two reasons. It advertises an absence — GoHighLevel
@@ -112,19 +116,19 @@ export const CHAT = {
 export const CHAT_STACK: { label: string; detail: string }[] = [
   {
     label: "Books into a real calendar",
-    detail: "GoHighLevel Conversation AI · 60-minute new-patient slots",
+    detail: "GoHighLevel Conversation AI · two-hour arrival windows, Central time",
   },
   {
     label: "Answers from a written knowledge base",
-    detail: "Seven topics: hours, location, services, insurance, team, safety",
+    detail: "12 sections: services, prices, hours, service area, warranty, safety",
   },
   {
-    label: "Same receptionist as the phone",
-    detail: "June · one prompt, versioned in assets/",
+    label: "Handles emergencies first",
+    detail: "Gas smell or CO alarm: leave the house, call 911, no booking",
   },
   {
     label: "Bounded on purpose",
-    detail: "Conversation capped at 12 messages",
+    detail: "Conversation capped at 20 messages",
   },
 ];
 
@@ -139,7 +143,7 @@ export const CHAT_STACK: { label: string; detail: string }[] = [
    before the agent engages, and a second door to the same room was friction
    without a matching gain.
 
-   Abuse defense therefore lives entirely on the GHL side: the 12-message
+   Abuse defense therefore lives entirely on the GHL side: the 20-message
    limit per conversation, content filters, that name-and-email form, and a
    low-limit card on the wallet — since HighLevel offers NO hard spend cap
    (their own docs state wallet auto-recharge cannot be disabled), the card
@@ -169,7 +173,7 @@ export type ChatEmbedConfig = {
    `never` and silently stops TypeScript checking the code that matters. */
 export const CHAT_EMBED: ChatEmbedConfig = {
   enabled: true,
-  widgetId: "6a82b0a2b7fff8e529e88b43",
+  widgetId: "6b0aec5099b17dec21ad89b3",
   loaderSrc: "https://widgets.leadconnectorhq.com/loader.js",
   resourcesSrc: "https://widgets.leadconnectorhq.com/chat-widget/loader.js",
   /* Matches the Custom height set on the widget in GHL (760 x 416). */

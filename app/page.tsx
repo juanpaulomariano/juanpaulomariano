@@ -20,8 +20,9 @@ import Whitelabel from "@/components/whitelabel";
    claims these systems hold real conversations, and this is where a reader who
    just read that claim gets to hear one.
 
-   Chat AI follows it so the two conversation demos sit together — the same
-   Bright Hollow receptionist on the phone, then on the website.
+   Chat AI follows it so the two conversation demos sit together: a dental
+   receptionist on the phone (Bright Hollow), then a heating and AC company's
+   chat agent on the website (Tallow Creek).
 
    Web Design comes after the conversation pair because it widens the claim:
    the sections before it argue that the automation works, and this one says

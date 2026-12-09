@@ -69,7 +69,7 @@ export type ClientSet = {
 export const FORMS = {
   titleTop: "Forms built in GoHighLevel,",
   titleBottom: "styled to the client's brand.",
-  lead: "3 internal forms for Mapecon Pest Control, a company with 44 branches, and a public signup for Copperline, a coffee roaster I made up to show a customer-facing form. Hover a form to scroll it. Click to see it in full.",
+  lead: "3 internal forms for Mapecon Pest Control, a company with 44 branches, and 2 customer-facing forms for brands I made up: a signup for Copperline, a coffee roaster, and a 6-step booking survey for Tallow Creek, a heating and air company. Hover a form to scroll it. Click to see it in full.",
 } as const;
 
 export const FORM_SETS: ClientSet[] = [
@@ -144,6 +144,39 @@ export const FORM_SETS: ClientSet[] = [
           width: 1500,
           height: 5525,
           scrollSeconds: 7,
+        },
+      },
+    ],
+  },
+  {
+    /* Tallow Creek is the second demonstration brand (logo, towns, prices and
+       copy made for this portfolio; the knowledge base is
+       assets/tallow-creek-knowledge-base.md). The survey is real and live in
+       the owner's own sub-account: assets/tallow-creek-visit-form.md is the
+       spec, assets/brands/tallow-creek/visit-survey.css the styling. The
+       phone number and towns are invented.
+
+       A survey is one screen per step, so the capture is the 6 steps of one
+       walk-through (AC not cooling, someone unwell, Tallow Creek, earliest
+       slot) stacked top to bottom, each at 500 CSS px and 3x. Nothing is
+       typed in; the radio and card choices are the ones a visitor would
+       click. Captured 2026-12-10. */
+    key: "tallow-creek",
+    client: "Tallow Creek Heating & Air",
+    sector: "HVAC contractor, demo brand",
+    logo: { src: "/logos/tallow-creek.png", width: 472, height: 136 },
+    pieces: [
+      {
+        key: "find-the-right-visit",
+        kind: "form",
+        name: "Find the right visit",
+        note: "A homeowner picks what's wrong and sees the price for that visit before giving a name: $89 repair, $119 tune-up, free estimate. If someone at home is elderly, a baby or unwell, the request is flagged urgent. A gas smell stops the survey with a safety message, and a town outside the service area gets a polite no.",
+        fields: 10,
+        capture: {
+          src: "/forms/tallow-creek/find-the-right-visit.webp",
+          width: 1500,
+          height: 15681,
+          scrollSeconds: 14,
         },
       },
     ],

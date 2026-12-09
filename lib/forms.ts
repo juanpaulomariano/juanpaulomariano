@@ -139,10 +139,12 @@ export const FORM_SETS: ClientSet[] = [
         fields: 10,
         capture: {
           /* 3x, not 2x: the lightbox's zoom mode shows native pixels, and
-             the 2x capture looked jagged on the stub's notches there. */
+             the 2x capture looked jagged on the stub's notches there.
+             Recaptured 2026-12-10 after the notch rewrite: the ticket now
+             floats on 12px of kraft page, so the notches read as holes. */
           src: "/forms/copperline/tasting-night.webp",
           width: 1500,
-          height: 5525,
+          height: 5612,
           scrollSeconds: 7,
         },
       },

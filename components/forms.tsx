@@ -229,34 +229,6 @@ function ClientBlock({
         ))}
       </div>
 
-      {/* Why there is no consent checkbox. Stated, not left for a visitor
-          who knows forms to wonder about. */}
-      <div
-        className="mt-10 grid gap-2 border-t pt-5 sm:grid-cols-[200px_1fr] sm:gap-8"
-        style={{ borderColor: TOKENS.line }}
-      >
-        <div
-          style={{
-            fontFamily: "var(--font-grotesk)",
-            color: TOKENS.ink,
-            fontSize: TYPE.body,
-            fontWeight: 600,
-          }}
-        >
-          {FORMS.internalLabel}
-        </div>
-        <p
-          className="max-w-[72ch]"
-          style={{
-            color: TOKENS.body,
-            fontSize: TYPE.small,
-            ...TYPE_STYLE.small,
-          }}
-        >
-          {FORMS.internalNote}
-        </p>
-      </div>
-
       <GalleryLightbox
         open={open !== null}
         onClose={() => setOpen(null)}

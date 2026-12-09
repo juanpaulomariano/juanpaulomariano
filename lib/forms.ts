@@ -19,9 +19,9 @@ import type { Capture } from "@/lib/sites";
    this inquiry", query key terms_and_conditions) and an optional checkbox
    custom field Marketing Consent (contact.marketing_consent, folder Mapecon
    Intake), kept separate so marketing goes only to customers who said yes.
-   The two request forms have none: staff-only, no customer data. The
-   section says so in `internalNote`, because a client who knows forms
-   will look for the checkbox.
+   The two request forms have none: staff-only, no customer data. A note
+   saying so used to sit under the forms; the owner had it removed on
+   2026-12-10.
 
    ── How a piece is shown ──
    Each piece is one full-length capture of the PUBLIC form page
@@ -69,11 +69,7 @@ export type ClientSet = {
 export const FORMS = {
   titleTop: "Forms built in GoHighLevel,",
   titleBottom: "styled to the client's brand.",
-  lead: "3 internal forms I built for Mapecon Pest Control, a company with 44 branches. Head office and the branches use them to log inquiries, request materials and assign tasks. Hover a form to scroll it. Click to see it in full.",
-  internalLabel: "Consent where it's needed",
-  internalNote:
-    "New Inquiry has 2 consent checkboxes because Mapecon calls, texts and emails the customers it logs: one required, to be contacted about the inquiry, and one optional, for promotions, saved on the contact so promotions can go only to customers who said yes. Branch Request and Assign a Task have none, because only Mapecon's own staff fill them in and no customer details go into them.",
-} as const;
+  lead: "3 internal forms I built for Mapecon Pest Control, a company with 44 branches. Head office and the branches use them to log inquiries, request materials and assign tasks. Hover a form to scroll it. Click to see it in full.",} as const;
 
 export const FORM_SETS: ClientSet[] = [
   {

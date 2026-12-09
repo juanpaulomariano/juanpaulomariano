@@ -9,7 +9,7 @@ import { FORMS, FORM_SETS, type ClientSet } from "@/lib/forms";
 import type { Shot } from "@/lib/works";
 
 /* ────────────────────────────────────────────────────────────────────────────
-   Forms (section 07) — MOCK, not approved, not pushed.
+   Forms (section 07) — live since 2026-12-10.
 
    One block per client: the client's logo and name on a hairline, then that
    client's pieces as a row of equal frames. A frame is the same SiteFrame
@@ -178,7 +178,7 @@ function ClientBlock({
             ...TYPE_STYLE.micro,
           }}
         >
-          {forms} forms
+          {forms} {forms === 1 ? "form" : "forms"}
         </span>
       </div>
 

@@ -5,8 +5,8 @@ import type { Capture } from "@/lib/sites";
    and newsletters are planned for this same section: a piece has a `kind`,
    so they slot in as more pieces under a client without a new layout.
 
-   MOCK, 2026-12-09. Not approved and not pushed. The copy below is a draft:
-   each `note` is written from the owner's as-built record of the Mapecon
+   Live since 2026-12-10 (Mapecon). Copperline added the same day. Each
+   Mapecon `note` is written from the owner's as-built record of the Mapecon
    build (WORKFLOWS_BUILT.md and INTAKE_FORM_HANDOVER.md in the "Mapecon PH
    Demo for 21st" project): who fills the form in, and what the submit
    starts. "44 branches" is from the same record. Staff names in that record
@@ -69,7 +69,8 @@ export type ClientSet = {
 export const FORMS = {
   titleTop: "Forms built in GoHighLevel,",
   titleBottom: "styled to the client's brand.",
-  lead: "3 internal forms I built for Mapecon Pest Control, a company with 44 branches. Head office and the branches use them to log inquiries, request materials and assign tasks. Hover a form to scroll it. Click to see it in full.",} as const;
+  lead: "3 internal forms for Mapecon Pest Control, a company with 44 branches, and a public signup for Copperline, a coffee roaster I made up to show a customer-facing form. Hover a form to scroll it. Click to see it in full.",
+} as const;
 
 export const FORM_SETS: ClientSet[] = [
   {
@@ -115,6 +116,32 @@ export const FORM_SETS: ClientSet[] = [
           width: 1000,
           height: 1946,
           scrollSeconds: 3,
+        },
+      },
+    ],
+  },
+  {
+    /* Copperline is a demonstration brand (logo, stamp and copy made for this
+       portfolio on 2026-12-10), so the lead says so. The form is real and
+       live in the owner's own sub-account: assets/copperline-tasting-form.md
+       is the spec, assets/brands/copperline/tasting-form.css the styling.
+       The address on the form is invented. */
+    key: "copperline",
+    client: "Copperline Coffee Roasters",
+    sector: "Coffee roaster, demo brand",
+    logo: { src: "/logos/copperline.png", width: 456, height: 180 },
+    pieces: [
+      {
+        key: "tasting-night",
+        kind: "form",
+        name: "Tasting Night signup",
+        note: "A customer books seats for a Thursday tasting night: pick a night, pick 1 to 4 seats, and a name field opens for each extra guest. The required box covers the booking emails and texts. The newsletter box is separate and optional.",
+        fields: 10,
+        capture: {
+          src: "/forms/copperline/tasting-night.webp",
+          width: 1000,
+          height: 3685,
+          scrollSeconds: 7,
         },
       },
     ],

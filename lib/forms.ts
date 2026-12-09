@@ -138,9 +138,11 @@ export const FORM_SETS: ClientSet[] = [
         note: "A customer books seats for a Thursday tasting night: pick a night, pick 1 to 4 seats, and a name field opens for each extra guest. The required box covers the booking emails and texts. The newsletter box is separate and optional.",
         fields: 10,
         capture: {
+          /* 3x, not 2x: the lightbox's zoom mode shows native pixels, and
+             the 2x capture looked jagged on the stub's notches there. */
           src: "/forms/copperline/tasting-night.webp",
-          width: 1000,
-          height: 3685,
+          width: 1500,
+          height: 5525,
           scrollSeconds: 7,
         },
       },

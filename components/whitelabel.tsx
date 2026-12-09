@@ -161,7 +161,7 @@ export default function Whitelabel() {
                 } as CSSProperties
               }
             >
-              07
+              08
             </span>
           </div>
         </div>

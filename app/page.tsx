@@ -2,6 +2,7 @@ import ChatAi from "@/components/chat-ai";
 import ConversationAi from "@/components/conversation-ai";
 import Featured from "@/components/featured";
 import FinalCta from "@/components/final-cta";
+import Forms from "@/components/forms";
 import Hero from "@/components/hero";
 import SelectedWorks from "@/components/selected-works";
 import WebDesign from "@/components/web-design";
@@ -42,6 +43,7 @@ export default function Home() {
       <ConversationAi />
       <ChatAi />
       <WebDesign />
+      <Forms />
       <Whitelabel />
       <FinalCta />
     </main>

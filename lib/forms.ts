@@ -161,9 +161,12 @@ export const FORM_SETS: ClientSet[] = [
        number is invented.
 
        This replaced a 6-step dark survey on 2026-12-10: the owner wanted one
-       short page in the brand's own colours instead. Captured at 500 CSS px
-       and 3x with a transparent page, like Copperline, so the sheet sits
-       edge to edge in the frame. */
+       short page in the brand's own colours instead. The first short version
+       was plain inputs and dropdowns; the owner's audit the same day said it
+       lacked visuals, so v2 added a navy hero band, trust chips, the three
+       visit types as price cards and the arrival windows as pills. Captured
+       at 500 CSS px and 3x with a transparent page, like Copperline, so the
+       sheet sits edge to edge in the frame. */
     key: "tallow-creek",
     client: "Tallow Creek Heating & Air",
     sector: "HVAC contractor, demo brand",
@@ -173,13 +176,13 @@ export const FORM_SETS: ClientSet[] = [
         key: "book-a-visit",
         kind: "form",
         name: "Book a visit",
-        note: "A homeowner books a technician in one short page: the prices are stated up front ($89 repair, $119 tune-up, free estimate), the visit type and arrival window are dropdowns, and the only checkbox is consent to be contacted about the visit. A safety line sends a gas smell to the phone, not the form.",
+        note: "A homeowner books a technician in one short page. The three visit types are price cards ($89 repair, $119 tune-up, free estimate) so the cost is settled before the first field, the arrival windows are four pills, and the only checkbox is consent to be contacted about the visit. A safety line sends a gas smell to the phone, not the form.",
         fields: 7,
         capture: {
           src: "/forms/tallow-creek/book-a-visit.webp",
           width: 1500,
-          height: 3366,
-          scrollSeconds: 4,
+          height: 4278,
+          scrollSeconds: 5,
         },
       },
     ],

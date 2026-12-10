@@ -69,7 +69,7 @@ export type ClientSet = {
 export const FORMS = {
   titleTop: "Forms built in GoHighLevel,",
   titleBottom: "styled to the client's brand.",
-  lead: "3 internal forms for Mapecon Pest Control, a company with 44 branches, and 2 customer-facing forms for brands I made up: a signup for Copperline, a coffee roaster, and a 6-step booking survey for Tallow Creek, a heating and air company. Hover a form to scroll it. Click to see it in full.",
+  lead: "3 internal forms for Mapecon Pest Control, a company with 44 branches, and 2 customer-facing forms for brands I made up: a signup for Copperline, a coffee roaster, and a booking form for Tallow Creek, a heating and air company. Hover a form to scroll it. Click to see it in full.",
 } as const;
 
 export const FORM_SETS: ClientSet[] = [
@@ -140,11 +140,13 @@ export const FORM_SETS: ClientSet[] = [
         capture: {
           /* 3x, not 2x: the lightbox's zoom mode shows native pixels, and
              the 2x capture looked jagged on the stub's notches there.
-             Recaptured 2026-12-10 after the notch rewrite: the ticket now
-             floats on 12px of kraft page, so the notches read as holes. */
+             Recaptured 2026-12-10 with a TRANSPARENT page: the webp is the
+             ticket alone, edge to edge, so the frame's own grey shows
+             through the notch holes and the rounded corners. A kraft strip
+             around the ticket looked wrong in the frame. */
           src: "/forms/copperline/tasting-night.webp",
           width: 1500,
-          height: 5612,
+          height: 5511,
           scrollSeconds: 7,
         },
       },
@@ -153,32 +155,31 @@ export const FORM_SETS: ClientSet[] = [
   {
     /* Tallow Creek is the second demonstration brand (logo, towns, prices and
        copy made for this portfolio; the knowledge base is
-       assets/tallow-creek-knowledge-base.md). The survey is real and live in
-       the owner's own sub-account: assets/tallow-creek-visit-form.md is the
-       spec, assets/brands/tallow-creek/visit-survey.css the styling. The
-       phone number and towns are invented.
+       assets/tallow-creek-knowledge-base.md). The form is real and live in
+       the owner's own sub-account (form id drXZixfoOQMHArp0Lz7z);
+       assets/brands/tallow-creek/book-a-visit.css is the styling. The phone
+       number is invented.
 
-       A survey is one screen per step, so the capture is the 6 steps of one
-       walk-through (AC not cooling, someone unwell, Tallow Creek, earliest
-       slot) stacked top to bottom, each at 500 CSS px and 3x. Nothing is
-       typed in; the radio and card choices are the ones a visitor would
-       click. Captured 2026-12-10. */
+       This replaced a 6-step dark survey on 2026-12-10: the owner wanted one
+       short page in the brand's own colours instead. Captured at 500 CSS px
+       and 3x with a transparent page, like Copperline, so the sheet sits
+       edge to edge in the frame. */
     key: "tallow-creek",
     client: "Tallow Creek Heating & Air",
     sector: "HVAC contractor, demo brand",
     logo: { src: "/logos/tallow-creek.png", width: 472, height: 136 },
     pieces: [
       {
-        key: "find-the-right-visit",
+        key: "book-a-visit",
         kind: "form",
-        name: "Find the right visit",
-        note: "A homeowner picks what's wrong and sees the price for that visit before giving a name: $89 repair, $119 tune-up, free estimate. If someone at home is elderly, a baby or unwell, the request is flagged urgent. A gas smell stops the survey with a safety message, and a town outside the service area gets a polite no.",
-        fields: 10,
+        name: "Book a visit",
+        note: "A homeowner books a technician in one short page: the prices are stated up front ($89 repair, $119 tune-up, free estimate), the visit type and arrival window are dropdowns, and the only checkbox is consent to be contacted about the visit. A safety line sends a gas smell to the phone, not the form.",
+        fields: 7,
         capture: {
-          src: "/forms/tallow-creek/find-the-right-visit.webp",
+          src: "/forms/tallow-creek/book-a-visit.webp",
           width: 1500,
-          height: 15681,
-          scrollSeconds: 14,
+          height: 3366,
+          scrollSeconds: 4,
         },
       },
     ],

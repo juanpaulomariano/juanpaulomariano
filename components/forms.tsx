@@ -184,7 +184,16 @@ function ClientBlock({
 
       <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {set.pieces.map((piece, i) => (
-          <article key={piece.key}>
+          <article
+            key={piece.key}
+            /* A brand with one form sits in the middle column, not stranded
+               on the left with two empty columns beside it. */
+            className={
+              set.pieces.length === 1
+                ? "sm:col-span-2 sm:mx-auto sm:w-[calc(50%-1rem)] lg:col-span-1 lg:col-start-2 lg:mx-0 lg:w-auto"
+                : undefined
+            }
+          >
             <SiteFrame
               capture={piece.capture}
               aspect="4 / 5"

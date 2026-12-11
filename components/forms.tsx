@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useReveal } from "@/hooks/useReveal";
+import EmailsRow from "@/components/emails-row";
 import GalleryLightbox from "@/components/gallery-lightbox";
 import SiteFrame from "@/components/site-frame";
 import { TOKENS, TYPE, TYPE_STYLE } from "@/lib/tokens";
@@ -118,6 +119,13 @@ export default function Forms() {
           ),
         )}
       </div>
+
+      {/* The emails block is its own reveal group, OUTSIDE the container
+          above: adding ~4000px to that container pushed its intersection
+          ratio under useReveal's 0.2 threshold on small screens, so the
+          whole section stayed at opacity 0 on a phone. See emails-row.tsx,
+          which observes itself with a lower threshold instead. */}
+      <EmailsRow order={1} />
     </section>
   );
 }

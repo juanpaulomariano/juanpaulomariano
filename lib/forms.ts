@@ -1,9 +1,12 @@
 import type { Capture } from "@/lib/sites";
 
 /* ────────────────────────────────────────────────────────────────────────────
-   Forms (section 07) — forms built in GoHighLevel for client teams. Emails
-   and newsletters are planned for this same section: a piece has a `kind`,
-   so they slot in as more pieces under a client without a new layout.
+   Forms (section 07) — forms built in GoHighLevel for client teams. The
+   marketing emails shown below the form blocks live in lib/emails.ts: they
+   got their own file and layout (full-length, never cropped, sideways row)
+   instead of slotting in as pieces here, because every email brand is its
+   own one-piece "client" and the owner's rule is that an email is shown
+   whole. `kind` stays on Piece for a future newsletter under a client.
 
    Live since 2026-12-10 (Mapecon). Copperline added the same day. Each
    Mapecon `note` is written from the owner's as-built record of the Mapecon
@@ -67,7 +70,7 @@ export type ClientSet = {
 };
 
 export const FORMS = {
-  titleTop: "Forms built in GoHighLevel,",
+  titleTop: "Forms and emails built in GoHighLevel,",
   titleBottom: "styled to the client's brand.",
   lead: "3 internal forms for Mapecon Pest Control, a company with 44 branches, and 2 customer-facing forms for brands I made up: a signup for Copperline, a coffee roaster, and a booking form for Tallow Creek, a heating and air company. Hover a form to scroll it. Click to see it in full.",
 } as const;
